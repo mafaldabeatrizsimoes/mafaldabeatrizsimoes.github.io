@@ -52,6 +52,21 @@ img { display: block; max-width: 100%; height: auto; }
 .home-intro > p:has(> img.portrait) { grid-column: 2; grid-row: 1 / span 10; margin: 0; }
 img.portrait { width: 100%; aspect-ratio: 1000 / 1360; object-fit: cover; }
 
+// Home: the biography appears paragraph by paragraph while the portrait stays in view.
+// scroll-reveal.html adds .reveal; without it the text is simply visible.
+.home-intro .biography p { max-width: 34rem; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.4; margin: 0; }
+.home-intro .biography p + p { margin-top: 1.5rem; }
+.reveal { opacity: 0; transform: translateY(2.5rem); transition: opacity .9s ease-out, transform .9s ease-out; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media print, (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (min-width: 768px) {
+  .home-intro > p:has(> img.portrait) { position: sticky; top: 5rem; align-self: start; }
+  .home-intro .biography { padding: 22vh 0 18vh; }
+  .home-intro .biography p + p { margin-top: 32vh; }
+}
+
 // Home: the looks in one row, like the runway
 body { overflow-x: clip; }
 .lineup { display: flex; overflow-x: auto; margin-inline: calc(50% - 50vw); }
@@ -73,6 +88,8 @@ a:focus-visible { outline: 3px solid $text; outline-offset: 3px; }
   .home-intro { grid-template-columns: minmax(0, 1fr); }
   .home-intro > p:has(> img.portrait) { grid-column: 1; grid-row: auto; margin-top: 2.5rem; }
   img.portrait { width: min(100%, 360px); }
+  .home-intro .biography { padding: 4rem 0 2rem; }
+  .home-intro .biography p + p { margin-top: 5rem; }
   .looks, .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lineup > * { flex: 0 0 62vw; }
   .lineup img { height: auto; aspect-ratio: 2 / 3; }

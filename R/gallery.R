@@ -21,6 +21,12 @@ get_looks <- function(id) {
   found[order(found$look), ]
 }
 
+# The text of data/biography.md, wrapped so it can appear on scroll
+biography <- function() {
+  text <- readLines(file.path("data", "biography.md"), encoding = "UTF-8")
+  cat("::: {.biography}\n", text, ":::\n", sep = "\n")
+}
+
 # Every look side by side, linking to the collection page
 lineup <- function(id) {
   looks <- get_looks(id)
