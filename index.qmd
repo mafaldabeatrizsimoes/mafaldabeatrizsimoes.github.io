@@ -1,0 +1,33 @@
+---
+pagetitle: "Mafalda Simões"
+---
+
+```{r}
+#| output: asis
+source("R/gallery.R")
+
+# The quote under the title and who said it: replace the text between the quotation marks
+quote_text <- "Do or do not. There is no try."
+quote_by <- "Master Yoda"
+
+# The first row of data/collections.csv is the one featured here
+collections <- read_data("collections.csv")
+for (i in seq_len(nrow(collections))) {
+  item <- collections[i, ]
+  lineup(item$id)
+  # The first collection sits beside the designer's photo
+  cat(if (i == 1) "::: {.intro .home-intro}\n" else "::: {.intro}\n")
+  # The page title is just the designer; later collections also show their name
+  heading <- if (i == 1) paste("#", item$designer) else paste("##", item$title)
+  cat(heading, "\n\n")
+  if (i == 1) {
+    cat(sprintf("> *\u201c%s\u201d*\n>\n> [\u2014 %s]{.quote-by}\n\n", quote_text, quote_by))
+  } else {
+    cat(item$intro, "\n\n")
+  }
+  if (i == 1) {
+    cat(sprintf("![](/images/mafalda_simoes.jpg){.portrait .nolightbox fig-alt=\"Portrait of %s\"}\n\n", item$designer))
+  }
+  cat(":::\n\n")
+}
+```

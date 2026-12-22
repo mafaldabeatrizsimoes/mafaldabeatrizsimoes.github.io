@@ -1,0 +1,27 @@
+---
+pagetitle: "Soft Bodies Over Pressure"
+---
+
+```{r}
+#| output: asis
+source("R/gallery.R")
+id <- "fw26"
+item <- get_collection(id)
+
+cat("::: {.intro}\n")
+# Collection name, then designer and season, then the introduction
+cat(sprintf("# %s\n\n[%s \u00b7 %s]{.byline}\n\n%s\n", item$title, item$designer, item$season, item$intro))
+cat(":::\n\n")
+look_grid(id)
+```
+
+## Backstage
+
+```{r}
+#| output: asis
+photo_grid(id, "backstage")
+```
+
+## Finale
+
+![](/images/fw26/mafalda_simoes_09.jpg){.finale .lightbox fig-alt="The models walk the runway together at the end of the show"}

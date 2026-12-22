@@ -1,0 +1,37 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  render:
+    - "*.qmd"
+    - "collections/*.qmd"
+
+website:
+  title: "mafaldabeatrizsimoes.com"
+  navbar:
+    title: false   # the name shows in the browser tab, not in the header
+    search: false
+    right:
+      - text: "Home"
+        href: index.qmd
+      # To add a collection, add a text/href pair under menu
+      - text: "Collections"
+        menu:
+          - text: "Soft Bodies Over Pressure"
+            href: collections/fw26.qmd
+      - text: "About"
+        href: about.qmd
+  page-footer:
+    left: "Photos © ModaLisboa"
+
+lang: en
+
+format:
+  html:
+    theme: [default, styles.scss]
+    page-layout: full
+    toc: false
+    lightbox: true
+
+execute:
+  echo: false

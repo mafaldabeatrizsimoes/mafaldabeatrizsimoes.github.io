@@ -1,0 +1,83 @@
+/*-- scss:defaults --*/
+// DM Sans, loaded from Google Fonts
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+
+// Change these to restyle the whole site
+$background: #faf8f3;   // off-white
+$text: #3f6a99;         // dark blue: all text
+
+$body-bg: $background;
+$body-color: $text;
+$link-color: $text;
+$navbar-bg: $background;
+$navbar-fg: $text;
+$navbar-hl: $text;
+$footer-bg: $background;
+$footer-fg: $text;
+$dropdown-bg: $background;
+$dropdown-border-color: rgba($text, .25);
+$dropdown-link-color: $text;
+$dropdown-link-hover-color: $text;
+$dropdown-link-hover-bg: darken($background, 3%);
+$dropdown-link-active-color: $text;
+$dropdown-link-active-bg: darken($background, 6%);
+$font-family-sans-serif: "DM Sans", sans-serif;
+$font-size-root: 18px;
+$headings-font-weight: 400;
+$headings-color: $text;
+
+/*-- scss:rules --*/
+$gap: 6px;
+
+.navbar { border: 0; }
+.nav-footer { border-top: 0; }
+
+#quarto-content.page-layout-full > main.content,
+#quarto-content > main.content { padding-top: 0; }
+
+h1, h2 { font-weight: 400; }
+h1 { font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1; letter-spacing: -0.01em; text-wrap: balance; margin: 0 0 1.5rem; }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); border: 0; margin: 5rem 0 1.25rem; }
+
+img { display: block; max-width: 100%; height: auto; }
+.lineup p, .looks p, .photos p { margin: 0; }
+.quarto-figure, figure { margin: 0; }
+
+.intro { padding: 2.5rem 0 3.5rem; }
+.intro p { max-width: 38rem; font-size: 1.15rem; }
+.intro .byline { display: block; margin: -0.5rem 0 1.25rem; font-size: 1.15rem; letter-spacing: .02em; }
+.intro blockquote { border: 0; padding: 0; margin: 0 0 1.5rem; color: inherit; }
+// Home: text beside the designer's photo
+.home-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 360px); column-gap: 4rem; align-content: start; }
+.home-intro > * { grid-column: 1; }
+.home-intro > p:has(> img.portrait) { grid-column: 2; grid-row: 1 / span 10; margin: 0; }
+img.portrait { width: 100%; aspect-ratio: 1000 / 1360; object-fit: cover; }
+.intro blockquote p { font-size: 1.5rem; line-height: 1.35; margin: 0; text-wrap: balance; }
+.intro blockquote p + p { margin-top: .6rem; }
+.intro .quote-by { font-size: 1.05rem; letter-spacing: .02em; }
+
+// Home: the looks in one row, like the runway
+body { overflow-x: clip; }
+.lineup { display: flex; overflow-x: auto; margin-inline: calc(50% - 50vw); }
+.lineup > * { flex: 1 0 0; min-width: 0; }
+.lineup img { width: 100%; height: min(68vh, 680px); object-fit: cover; }
+
+.looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem $gap; }
+.look img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.look p:last-child { padding: .7rem 1rem 0 0; line-height: 1.35; }
+.look strong { display: block; }
+
+.photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: $gap; }
+.photos img { width: 100%; }
+img.finale { width: min(100%, 720px); }
+
+a:focus-visible { outline: 3px solid $text; outline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .home-intro { grid-template-columns: minmax(0, 1fr); }
+  .home-intro > p:has(> img.portrait) { grid-column: 1; grid-row: auto; margin-top: 2.5rem; }
+  img.portrait { width: min(100%, 360px); }
+  .looks, .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lineup > * { flex: 0 0 62vw; }
+  .lineup img { height: auto; aspect-ratio: 2 / 3; }
+}
