@@ -46,15 +46,11 @@ img { display: block; max-width: 100%; height: auto; }
 .intro { padding: 2.5rem 0 3.5rem; }
 .intro p { max-width: 38rem; font-size: 1.15rem; }
 .intro .byline { display: block; margin: -0.5rem 0 1.25rem; font-size: 1.15rem; letter-spacing: .02em; }
-.intro blockquote { border: 0; padding: 0; margin: 0 0 1.5rem; color: inherit; }
 // Home: text beside the designer's photo
 .home-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 360px); column-gap: 4rem; align-content: start; }
 .home-intro > * { grid-column: 1; }
 .home-intro > p:has(> img.portrait) { grid-column: 2; grid-row: 1 / span 10; margin: 0; }
 img.portrait { width: 100%; aspect-ratio: 1000 / 1360; object-fit: cover; }
-.intro blockquote p { font-size: 1.5rem; line-height: 1.35; margin: 0; text-wrap: balance; }
-.intro blockquote p + p { margin-top: .6rem; }
-.intro .quote-by { font-size: 1.05rem; letter-spacing: .02em; }
 
 // Home: the looks in one row, like the runway
 body { overflow-x: clip; }
