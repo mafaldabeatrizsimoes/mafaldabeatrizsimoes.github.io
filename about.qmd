@@ -1,9 +1,0 @@
----
-pagetitle: "About Mafalda Simões"
----
-
-::: {.intro}
-# Mafalda Simões
-
-[Designer page at ModaLisboa](https://modalisboa.pt/modalisboa-pebbling/sangue-novo-pebbling/mafalda-simoes-fw26/)
-:::

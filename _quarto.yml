@@ -19,8 +19,6 @@ website:
         menu:
           - text: "Soft Bodies Over Pressure"
             href: collections/fw26.qmd
-      - text: "About"
-        href: about.qmd
   page-footer:
     left: "Photos © ModaLisboa"
 

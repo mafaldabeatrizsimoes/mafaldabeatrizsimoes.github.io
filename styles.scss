@@ -67,6 +67,9 @@ img.portrait { width: 100%; aspect-ratio: 1000 / 1360; object-fit: cover; }
   .home-intro .biography p + p { margin-top: 32vh; }
 }
 
+// The link closes the last paragraph, so it sits close to it
+.home-intro .biography p:has(> .designer-page) { margin-top: 1.5rem; font-size: 1.15rem; }
+
 // Home: the looks in one row, like the runway
 body { overflow-x: clip; }
 .lineup { display: flex; overflow-x: auto; margin-inline: calc(50% - 50vw); }
