@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-35222e33d281b42db94c566e103556ac.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9622f2505ec9fa99794bfcae17a1e778.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -104,10 +104,6 @@ ul.task-list li input[type="checkbox"] {
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="./about.html"> 
-<span class="menu-text">About</span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -139,11 +135,36 @@ ul.task-list li input[type="checkbox"] {
 <section id="mafalda-simões" class="level1 intro home-intro">
 <h1>Mafalda Simões</h1>
 <p><img src="./images/mafalda_simoes.jpg" class="portrait nolightbox img-fluid" alt="Portrait of Mafalda Simões"></p>
+<div class="biography">
+<p>Mafalda Simões was born in Coimbra and has a degree in Fashion Design from the Lisbon School of Architecture, University of Lisbon, where she is now studying for a master’s in the same field.</p>
+<p>She interned with the designer Constança Entrudo. In 2023 she won the Fashion Design category of the Mostra Nacional de Jovens Criadores with the group collection “Entulho”.</p>
+<p>Her work is rooted in craft techniques and takes an inventive approach to making things by hand.</p>
+<p><a href="https://modalisboa.pt/modalisboa-pebbling/sangue-novo-pebbling/mafalda-simoes-fw26/" class="designer-page">Designer page at ModaLisboa</a></p>
+</div>
 </section>
 
 
 
 </main> <!-- /main -->
+<script>
+// Fades in each biography paragraph the first time it scrolls into view.
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      // Also show text already scrolled past, e.g. after a reload further down
+      const passed = entry.boundingClientRect.bottom < 0;
+      if (!entry.isIntersecting && !passed) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  document.querySelectorAll(".biography p").forEach(function (p) {
+    p.classList.add("reveal");
+    observer.observe(p);
+  });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
