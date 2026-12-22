@@ -17,7 +17,7 @@ website:
       # To add a collection, add a text/href pair under menu
       - text: "Collections"
         menu:
-          - text: "Soft Bodies Over Pressure"
+          - text: "Soft Bodies Under Pressure"
             href: collections/fw26.qmd
   page-footer:
     left: "Photos © ModaLisboa"
