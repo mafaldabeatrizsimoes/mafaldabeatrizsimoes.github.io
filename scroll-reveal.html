@@ -1,5 +1,5 @@
 <script>
-// Fades in each biography paragraph the first time it scrolls into view.
+// Fades in the whole biography the first time it scrolls into view.
 (function () {
   if (!("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver(function (entries) {
@@ -10,10 +10,10 @@
       entry.target.classList.add("is-visible");
       observer.unobserve(entry.target);
     });
-  }, { rootMargin: "0px 0px -12% 0px" });
-  document.querySelectorAll(".biography p").forEach(function (p) {
-    p.classList.add("reveal");
-    observer.observe(p);
+  }, { rootMargin: "0px 0px -20% 0px" });
+  document.querySelectorAll(".biography").forEach(function (bio) {
+    bio.classList.add("reveal");
+    observer.observe(bio);
   });
 })();
 </script>

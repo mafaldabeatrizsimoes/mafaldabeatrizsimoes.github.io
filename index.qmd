@@ -20,7 +20,7 @@ for (i in seq_len(nrow(collections))) {
   if (i > 1) cat(item$intro, "\n\n")
   if (i == 1) {
     cat(sprintf("![](/images/mafalda_simoes.jpg){.portrait .nolightbox fig-alt=\"Portrait of %s\"}\n\n", item$designer))
-    # Each paragraph appears as the visitor scrolls down (see scroll-reveal.html)
+    # The biography appears as the visitor scrolls down (see scroll-reveal.html)
     biography()
   }
   cat(":::\n\n")
